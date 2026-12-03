@@ -1,0 +1,11 @@
+{
+  "name": "agentic-dev",
+  "version": "0.1.0-alpha.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "exports": { ".": "./index.mjs" },
+  "files": ["index.mjs", "runtime.mjs", "skills.mjs", "ledger.mjs", "skills", "LICENSE", "README.md"],
+  "engines": { "node": ">=22" },
+  "peerDependencies": { "@opencode/plugin": "2.4.4" }
+}

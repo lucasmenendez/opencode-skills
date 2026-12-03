@@ -1,0 +1,15 @@
+{
+  "name": "opencode-skills",
+  "version": "0.1.0-alpha.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-or-later",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "import:upstream": "node scripts/import-upstream.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "skills": "node scripts/cli.mjs",
+    "check:syntax": "node --check scripts/check.mjs && node --check scripts/import-upstream.mjs && node --check scripts/migrate.mjs && node --check scripts/jsonc.mjs && node --check scripts/installer.mjs && node --check scripts/cli.mjs && node --check plugins/agentic-dev/index.mjs && node --check plugins/agentic-dev/runtime.mjs && node --check plugins/agentic-dev/skills.mjs && node --check plugins/agentic-dev/ledger.mjs && sh -n install.sh"
+  }
+}

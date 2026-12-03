@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/vocdoni/skills",
+  "revision": "dfc0e8f80340376d4b63b781267d29d6833374b0",
+  "files": [
+    {
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "upstreamBlob": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+      "outputSha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    },
+    {
+      "source": "plugins/agentic-dev/skills/subagent-driven-development/SKILL.md",
+      "destination": "plugins/agentic-dev/skills/subagent-driven-development/SKILL.md",
+      "upstreamBlob": "cb96a61a6944ff4e3d8aa9df97214a4ff84f1d3f",
+      "outputSha256": "b9da2647691d9917560b9b3d2e18d42fb270a185ec76667fdb1e31c53ab66b2d"
+    },
+    {
+      "source": "plugins/agentic-dev/skills/subagent-driven-development/references/audits.md",
+      "destination": "plugins/agentic-dev/skills/subagent-driven-development/references/audits.md",
+      "upstreamBlob": "d77203ae6252d2c2557d3c848d2c88dc25ee43e5",
+      "outputSha256": "eed88fca18b0f47a2b2fd3e6f7d7d7f277cff76b52804156b729af347752951c"
+    },
+    {
+      "source": "plugins/agentic-dev/skills/subagent-driven-development/references/dispatch.md",
+      "destination": "plugins/agentic-dev/skills/subagent-driven-development/references/dispatch.md",
+      "upstreamBlob": "d9df1db6c147aba0f51e73a22d6b8a203b0331aa",
+      "outputSha256": "1dcc0cfc0e8832e6c10d3b76b1f13acad4109bffc67a527337c44e45d6360e3f"
+    },
+    {
+      "source": "plugins/agentic-dev/skills/subagent-driven-development/references/ledger.md",
+      "destination": "plugins/agentic-dev/skills/subagent-driven-development/references/ledger.md",
+      "upstreamBlob": "af5934cb4cb11a7727c3b8234fbe2487c5328960",
+      "outputSha256": "fa45a245b9256f3914e3a5aac229ce40bab896b54e8780df6ff67f91449b0ffe"
+    },
+    {
+      "source": "plugins/agentic-dev/skills/subagent-driven-development/references/model-catalog.md",
+      "destination": "plugins/agentic-dev/skills/subagent-driven-development/references/model-catalog.md",
+      "upstreamBlob": "9928a0a5a8feffea2dc3d99b2226db7db7bc2ff5",
+      "outputSha256": "ed1147c0d7a456c76729fe83dabee66da9eb3f48941bc50e389480cf895ca1ea"
+    },
+    {
+      "source": "plugins/agentic-dev/skills/subagent-driven-development/references/models.md",
+      "destination": "plugins/agentic-dev/skills/subagent-driven-development/references/models.md",
+      "upstreamBlob": "b0e0ba9cc985577426868fe80effddae72e38fac",
+      "outputSha256": "78664cddfe0bf1bf3c9b9820ec1f09ecf8138f550150517fbb84e2c5fad3ab40"
+    },
+    {
+      "source": "plugins/agentic-dev/skills/subagent-driven-development/references/work-types.md",
+      "destination": "plugins/agentic-dev/skills/subagent-driven-development/references/work-types.md",
+      "upstreamBlob": "295d5f1f33de974b588b3f888770102413a870fa",
+      "outputSha256": "c40c877b7b2c9db585be614a7d02dc4b1f1e1888eec1f26504dcf91225a4243b"
+    },
+    {
+      "source": "plugins/agentic-dev/skills/subagent-driven-development/scripts/init-workspace.sh",
+      "destination": "plugins/agentic-dev/skills/subagent-driven-development/scripts/init-workspace.sh",
+      "upstreamBlob": "6019326d56df601b06b64e4886d4b6137e98b116",
+      "outputSha256": "80ae4c627cee0a22b868fb72baa9546ecd439a0a9d5dbf287b2a3a4b5abfeb70"
+    },
+    {
+      "source": "plugins/agentic-dev/skills/subagent-driven-development/scripts/task-brief.sh",
+      "destination": "plugins/agentic-dev/skills/subagent-driven-development/scripts/task-brief.sh",
+      "upstreamBlob": "d0317e851c310c8c05b955d7509c01faeacdd48f",
+      "outputSha256": "123ecce0dbe4a871206979eae64d272a2c9671c79cdf67ab504be087c60d4b20"
+    },
+    {
+      "source": "plugins/agentic-dev/skills/subagent-driven-development/templates/plan.md",
+      "destination": "plugins/agentic-dev/skills/subagent-driven-development/templates/plan.md",
+      "upstreamBlob": "ce90f83318a84ec4ce8f7586aed53a52857ebe1d",
+      "outputSha256": "072a8c06bebeda326e2bd5e57202f363d211b01065d6ad5251dc08c087f9d40d"
+    },
+    {
+      "source": "plugins/agentic-dev/skills/subagent-driven-development/templates/spec.md",
+      "destination": "plugins/agentic-dev/skills/subagent-driven-development/templates/spec.md",
+      "upstreamBlob": "083a2dadf17ee22832e408043f7967e122e3986e",
+      "outputSha256": "1c14fe6b468164dcd1679328ad5fa20bef70690e16e1c60ffcf6d49a33ffb36b"
+    },
+    {
+      "source": "plugins/vocdoni-go/skills/go-best-practices/SKILL.md",
+      "destination": "plugins/opencode-go/skills/go-best-practices/SKILL.md",
+      "upstreamBlob": "8b6fc422cfbc403a37139f4c26f332fccb82f6ab",
+      "outputSha256": "1454921c6d2361c042db914c3af950137a309ab35dbf9bcc99fd41562ebd9ce2"
+    },
+    {
+      "source": "plugins/vocdoni-go/skills/go-best-practices/references/proverbs.md",
+      "destination": "plugins/opencode-go/skills/go-best-practices/references/proverbs.md",
+      "upstreamBlob": "fdaae1102aacfdc12861921c2b815cf1b3dce1bc",
+      "outputSha256": "d9b595baddb5300a6ebc8a4c09f5368799fe771f8d64ec57a97e4097a54bb33c"
+    },
+    {
+      "source": "plugins/vocdoni-go/skills/go-code-quality/SKILL.md",
+      "destination": "plugins/opencode-go/skills/go-code-quality/SKILL.md",
+      "upstreamBlob": "69e73863767be9c7fc1cbe4082f62409d238ef4b",
+      "outputSha256": "28aa6b6d2d06cbd4d61540a3aebb11e85fe3d3a2bf8e81f14998d0746ab365e7"
+    },
+    {
+      "source": "plugins/vocdoni-go/skills/go-code-quality/references/go-practices.md",
+      "destination": "plugins/opencode-go/skills/go-code-quality/references/go-practices.md",
+      "upstreamBlob": "890ddde6ec9091849265dca56302f0d3daaa7b92",
+      "outputSha256": "6c324170e832e28776ab0c798491fb327e0a53e76b0afd8c14b3477de62af2fd"
+    },
+    {
+      "source": "plugins/vocdoni-go/skills/go-modern/SKILL.md",
+      "destination": "plugins/opencode-go/skills/go-modern/SKILL.md",
+      "upstreamBlob": "78f1b907691caa0b1132b91bddfb7b346083f9fb",
+      "outputSha256": "32e0bc698f5d4cc6f1aaaa3e6449290a7c4f0357f7701e2fb15bab3f61356713"
+    },
+    {
+      "source": "LICENSE",
+      "destination": "plugins/agentic-dev/LICENSE",
+      "upstreamBlob": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+      "outputSha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+    }
+  ]
+}
