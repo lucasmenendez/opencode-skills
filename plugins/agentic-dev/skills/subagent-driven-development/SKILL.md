@@ -48,6 +48,8 @@ continue.
 
 Run `agentic_model_inventory` before dispatch. The tool lists explicitly approved available model targets ordered by preference for auditor, strong, standard and fast. A missing target is a blocker for that role: ask the owner to configure it; never silently upgrade to an unapproved provider. Record actual targets and variants in the ledger (see [references/models.md](references/models.md)).
 
+When agentic_model_resolve is available, initialize agentic_delivery_state, reserve a target for the topic, task and agent, then pass the returned decisionID to intent. Follow references/dispatch.md for continuation and reconciliation. Never bypass a blocked route or assume two providers give independent audits of the same base model.
+
 Use native OpenCode v2 subagents by their registered agent IDs:
 
 | Role | Model role | Agent ID |

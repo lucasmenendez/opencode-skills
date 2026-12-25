@@ -68,9 +68,11 @@ test('noninteractive install lists models and requests explicit subagent choices
     const script=join(process.cwd(),'install.sh');
     const checkout=join(root,'checkout');
     const result=spawnSync(script,['--repo','https://example.invalid/lucasmenendez/opencode-skills.git','--directory',checkout],{
-      cwd:root,encoding:'utf8',env:{...process.env,OPENCODE_BIN:fakeOpenCode},
+      cwd:root,detached:true,timeout:5000,encoding:'utf8',env:{...process.env,OPENCODE_BIN:fakeOpenCode},
     });
     assert.equal(result.status,2);
+    assert.match(result.stderr,/No interactive terminal/);
+    assert.doesNotMatch(result.stderr,/\/dev\/tty/);
     assert.match(result.stderr,/1\) provider\/model-a/);
     assert.match(result.stderr,/2\) provider\/model-b/);
     assert.match(result.stderr,/--model agentic-auditor=provider\/model/);

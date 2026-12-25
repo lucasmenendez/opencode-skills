@@ -100,7 +100,7 @@ export async function initializeDelivery(directory,topic,parentSessionID) {
     const state=emptyState(topic,parentSessionID); await saveState(paths.state,state); return state;
   });
 }
-export async function recordIntent(directory,topic,input,parentSessionID) {
+export async function recordIntent(directory,topic,input,parentSessionID,routing) {
   const paths=deliveryPaths(directory,topic);
   return withLock(paths,async()=>{
     const state=await readState(paths.state,topic);
@@ -116,6 +116,7 @@ export async function recordIntent(directory,topic,input,parentSessionID) {
     const attempt=previous ? previous.attempt+1 : 1;
     const entry={attempt,status:'dispatching',role,agent,model,effort:effort ?? null,repository:repository ?? resolve(directory),baseCommit:baseCommit ?? null,
       worktreeDirectory:worktreeDirectory ?? resolve(directory),branch:branch ?? null,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),evidence:[]};
+    if (routing) Object.assign(entry,routing);
     state.tasks[taskID]={id:taskID,attempts:[...attempts,entry]};
     await saveState(paths.state,state); return entry;
   });
@@ -175,4 +176,19 @@ export function reconcileAttempt(record,observation) {
 }
 export function ledgerStateHash(state) {
   return createHash('sha256').update(JSON.stringify(state)).digest('hex');
+}
+
+// Route transitions are serialized with ordinary ledger writes. Never copy tool input into the record.
+export async function transition(directory,topic,parent,taskID,attempt,update){
+  const paths=deliveryPaths(directory,topic);
+  return withLock(paths,async()=>{
+    const state=await readState(paths.state,topic);
+    assertParent(state,parent);
+    const item=currentAttempt(state,taskID,attempt);
+    if(state.tasks[taskID].attempts.at(-1)!==item) throw Error('Superseded attempt');
+    await update(item,state);
+    item.updatedAt=new Date().toISOString();
+    await saveState(paths.state,state);
+    return item;
+  });
 }

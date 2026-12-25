@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import {policy} from './router.mjs';
 import { readdirSync, readFileSync, lstatSync } from 'node:fs';
 import { join } from 'node:path';
 export const roles = ['auditor', 'strong', 'standard', 'fast'];
@@ -44,15 +45,18 @@ export function parseOptions(options = {}) {
     if (!Array.isArray(values)) throw new Error(`${key} must be an ordered array of model targets`);
     result[key] = values.map(parseRef);
   }
+  if(options.routing!==undefined) Object.defineProperty(result,'routing',{value:policy(options.routing,result,parseRef)});
   return result;
 }
-export function availableTargets(config, models) {
-  const inventory = new Map(models.filter(m => m.enabled !== false && m.capabilities?.tools !== false)
+export function availableTargets(config, models, keys=[...roles,...agents.map(([id])=>id)]) {
+  const entries=Array.isArray(models) ? models : models?.data;
+  if (!Array.isArray(entries)) throw new TypeError('ctx.model.list() must return a model array or an object with a data array');
+  const inventory = new Map(entries.filter(m => m.enabled !== false && m.capabilities?.tools !== false)
     .map(m => [`${m.providerID}/${m.id}`, m]));
-  const keys=[...roles,...agents.map(([id])=>id)];
   return Object.fromEntries(keys.map(role => [role, config[role].filter(ref => {
     const model = inventory.get(`${ref.providerID}/${ref.id}`);
     if (!model) return false;
+    if (config.routing?.enabled && (model.capabilities?.tools!==true || (model.type && model.type!=='chat'))) return false;
     if (!ref.variant) return true;
     // Reject unverified variants rather than silently using a different effort.
     const variants = model.variants;

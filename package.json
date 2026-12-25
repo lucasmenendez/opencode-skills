@@ -7,9 +7,10 @@
   "engines": { "node": ">=22" },
   "scripts": {
     "import:upstream": "node scripts/import-upstream.mjs",
+    "test:routing-host": "node scripts/test-routing-host.mjs",
     "test": "node --test test/*.test.mjs",
     "check": "node scripts/check.mjs",
     "skills": "node scripts/cli.mjs",
-    "check:syntax": "node --check scripts/check.mjs && node --check scripts/import-upstream.mjs && node --check scripts/migrate.mjs && node --check scripts/jsonc.mjs && node --check scripts/installer.mjs && node --check scripts/cli.mjs && node --check plugins/agentic-dev/index.mjs && node --check plugins/agentic-dev/runtime.mjs && node --check plugins/agentic-dev/skills.mjs && node --check plugins/agentic-dev/ledger.mjs && sh -n install.sh"
+    "check:syntax": "node --check scripts/check.mjs && node --check scripts/import-upstream.mjs && node --check scripts/migrate.mjs && node --check scripts/jsonc.mjs && node --check scripts/installer.mjs && node --check scripts/cli.mjs && node --check plugins/agentic-dev/index.mjs && node --check plugins/agentic-dev/runtime.mjs && node --check plugins/agentic-dev/skills.mjs && node --check plugins/agentic-dev/ledger.mjs && node --check plugins/agentic-dev/routing.mjs && node --check plugins/agentic-dev/router.mjs && node --check plugins/agentic-dev/health.mjs && node --check plugins/agentic-dev/routing-state.mjs && sh -n install.sh"
   }
 }

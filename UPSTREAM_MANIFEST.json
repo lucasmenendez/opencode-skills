@@ -13,7 +13,7 @@
       "source": "plugins/agentic-dev/skills/subagent-driven-development/SKILL.md",
       "destination": "plugins/agentic-dev/skills/subagent-driven-development/SKILL.md",
       "upstreamBlob": "cb96a61a6944ff4e3d8aa9df97214a4ff84f1d3f",
-      "outputSha256": "b9da2647691d9917560b9b3d2e18d42fb270a185ec76667fdb1e31c53ab66b2d"
+      "outputSha256": "ebd638951afa998e668055e8ad56e9af69683d05ccd03b96ac2e5eb202bef302"
     },
     {
       "source": "plugins/agentic-dev/skills/subagent-driven-development/references/audits.md",
@@ -25,25 +25,25 @@
       "source": "plugins/agentic-dev/skills/subagent-driven-development/references/dispatch.md",
       "destination": "plugins/agentic-dev/skills/subagent-driven-development/references/dispatch.md",
       "upstreamBlob": "d9df1db6c147aba0f51e73a22d6b8a203b0331aa",
-      "outputSha256": "1dcc0cfc0e8832e6c10d3b76b1f13acad4109bffc67a527337c44e45d6360e3f"
+      "outputSha256": "68c43ddc1f551478a8cfc3407dfb4e5fa2c759373087b967b9daf47b26980980"
     },
     {
       "source": "plugins/agentic-dev/skills/subagent-driven-development/references/ledger.md",
       "destination": "plugins/agentic-dev/skills/subagent-driven-development/references/ledger.md",
       "upstreamBlob": "af5934cb4cb11a7727c3b8234fbe2487c5328960",
-      "outputSha256": "fa45a245b9256f3914e3a5aac229ce40bab896b54e8780df6ff67f91449b0ffe"
+      "outputSha256": "4b1e235075568450c995b2a5ed1737711742da378b36574945279cf79dbb3be5"
     },
     {
       "source": "plugins/agentic-dev/skills/subagent-driven-development/references/model-catalog.md",
       "destination": "plugins/agentic-dev/skills/subagent-driven-development/references/model-catalog.md",
       "upstreamBlob": "9928a0a5a8feffea2dc3d99b2226db7db7bc2ff5",
-      "outputSha256": "ed1147c0d7a456c76729fe83dabee66da9eb3f48941bc50e389480cf895ca1ea"
+      "outputSha256": "95a4790e8d5c40f378b7acade1c5e4c1affe4d4d36be9a2f9a89304cf4ba553d"
     },
     {
       "source": "plugins/agentic-dev/skills/subagent-driven-development/references/models.md",
       "destination": "plugins/agentic-dev/skills/subagent-driven-development/references/models.md",
       "upstreamBlob": "b0e0ba9cc985577426868fe80effddae72e38fac",
-      "outputSha256": "78664cddfe0bf1bf3c9b9820ec1f09ecf8138f550150517fbb84e2c5fad3ab40"
+      "outputSha256": "f92b06d963a80eda0636837e9b210bba36b033dd3ee2323bdb4a0aa4f3c701a7"
     },
     {
       "source": "plugins/agentic-dev/skills/subagent-driven-development/references/work-types.md",

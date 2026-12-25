@@ -1,5 +1,7 @@
 # Model catalog
 
+Historical reference only. The OpenCode configuration and live inventory govern authorization and order. The classification and version guidelines below apply only when advising the owner about possible configuration changes.
+
 ## Contents
 - How to read this file
 - Anthropic

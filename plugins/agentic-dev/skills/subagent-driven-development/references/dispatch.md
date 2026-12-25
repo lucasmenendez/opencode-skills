@@ -36,11 +36,18 @@ exception is security-sensitive code, which starts at the strong model.
 
 ## Dispatching to a target
 
-Use the native OpenCode v2 subagent tool with the role-specific agent ID in SKILL.md. Record the child session ID if exposed. The plugin binds registered agents to the first approved model available at setup. Do not invent a model or variant argument: inspect the native tool schema. Use the same session for follow-ups if supported; otherwise dispatch a new child with the earlier brief, findings and current diff.
+Use the native OpenCode v2 subagent tool with the role-specific agent ID in SKILL.md. Record the child session ID if exposed. When routing is enabled, use this sequence.
+
+1. Initialize the topic with agentic_delivery_state. Call agentic_model_resolve with topic, taskID and agent. Supply model only for an explicitly authorized preference.
+2. Record intent with topic, taskID and decisionID within two minutes. Keep one pending dispatch per parent across topics. Active children may run concurrently.
+3. Call native subagent with the exact agent and brief. The hook supplies the approved model and attaches native session metadata. Read state to verify the child and observed model. Never supply taskID to subagent.
+4. After native completion, record outcome with evidence and review the diff before marking completed. A missing child or conflicting model blocks replay.
+
+With routing disabled, the plugin binds registered agents to the first approved model available at setup. Do not invent a model or variant argument: inspect the native tool schema. Use the same session for follow-ups if supported; otherwise dispatch a new child with the earlier brief, findings and current diff.
 
 ## Re-routing a role
 
-If a model becomes unavailable, returns invalid reports twice, or fails repeatedly, stop that dispatch. If still running, use OpenCode's session interruption UI/API. Inspect git for partial changes. Consult agentic_model_inventory for approved fallbacks, and have the owner adjust the ordered config and reload the plugin if necessary. Update the ledger before redispatch. Never use an unapproved fallback. A reroute is not a fix round. If no usable target remains, report the blocker.
+If a model becomes unavailable, returns invalid reports twice, or fails repeatedly, stop that dispatch. If still running, use OpenCode's session interruption UI/API. Inspect git for partial changes. Check branch, HEAD, diff, untracked files, reports, active jobs and history compatibility. With routing enabled use reconcile with taskID, attempt, reviewed=true and evidence once the child is terminal. A failed child may be continued only after review. Pass its sessionID and review evidence to resolve and that same sessionID to subagent. Send only remaining work. For incompatible history, close the previous attempt and reserve a new child with reviewed evidence. Never resume a cancellation automatically. Stop on uncertainty. With static routing consult agentic_model_inventory and have the owner adjust the configured order if necessary. Update the ledger before redispatch. Never use an unapproved fallback. A reroute is not a fix round. If no usable target remains, report the blocker.
 
 ## Implementer prompt contract
 

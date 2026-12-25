@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import {installRouting} from './routing.mjs';
 import { Plugin, Skill, Model, Provider } from '@opencode/plugin';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -11,20 +12,24 @@ export default Plugin.define({
     const config = parseOptions(ctx.options);
     await registerSkills(ctx, Skill, fileURLToPath(new URL('./skills/', import.meta.url)), ['subagent-driven-development']);
     const targets = availableTargets(config, await ctx.model.list());
+    const owned=new Set();
     await ctx.agent.transform(editor => {
+      owned.clear();
       for (const [id, role, instructions] of agents) {
-        if (editor.get(id) || !targets[role].length) continue;
+        if (editor.get(id)) continue;
         const target = targetForAgent(config,targets,id,role);
         if (!target) continue;
+        owned.add(id);
         editor.update(id, agent => {
           agent.mode = 'subagent';
           agent.description = instructions;
           agent.system = `${instructions} Load the relevant Go skills when applicable. Follow AGENTS.md and the supplied brief. Do not push. Return the report path and evidence.`;
-          agent.permissions = permissionsForAgent(id);
+          agent.permissions.push(...permissionsForAgent(id));
           agent.model = { providerID: Provider.ID.make(target.providerID), id: Model.ID.make(target.id), ...(target.variant ? {variant: target.variant} : {}) };
         });
       }
     });
+    const routing=config.routing?.enabled?await installRouting(ctx,config,owned):null;
     await ctx.tool.transform(editor => {
       // Preserve a user or earlier plugin tool with the same effective name.
       if (editor.get('agentic_model_inventory')) return;
@@ -37,14 +42,18 @@ export default Plugin.define({
       });
     });
     await ctx.tool.transform(editor => {
-      if (editor.get('agentic_delivery_state')) return;
+      if (editor.get('agentic_delivery_state')) {
+        if (routing) throw Error('Delivery tool collision');
+        return;
+      }
       editor.add({
         name: 'agentic_delivery_state',
         description: 'Read or update the versioned state for the current .delivery ledger. Dispatch intents and child session IDs must be recorded before and immediately after dispatch; only the parent session can mutate state.',
         input: {
           type: 'object',
           properties: {
-            operation: {type:'string',enum:['read','init','intent','attach','outcome']},
+            operation: {type:'string',enum:['read','init','intent','attach','outcome',...(routing?['reconcile']:[])]},
+            ...(routing?{decisionID:{type:'string'}}:{}),
             topic: {type:'string'}, taskID: {type:'string'}, attempt: {type:'integer'},
             role: {type:'string'}, agent: {type:'string'}, model: {type:'string'}, effort: {type:'string'},
             repository: {type:'string'}, baseCommit: {type:'string'}, worktreeDirectory: {type:'string'}, branch: {type:'string'},
@@ -62,9 +71,16 @@ export default Plugin.define({
           const source={type:'tool',messageID:call.messageID,id:call.id};
           const write=input.operation!=='read';
           if (write && agents.some(([id])=>id===call.agent)) throw new Error('Delegated agents must return findings to the parent; they cannot mutate canonical delivery state');
-          const resources=write?[progressPath,statePath]:[progressPath,statePath];
+          const resources=[progressPath,statePath];
           await ctx.permission.assert({sessionID:call.sessionID,agent:call.agent,source,action:'read',resources});
           if (write) await ctx.permission.assert({sessionID:call.sessionID,agent:call.agent,source,action:'edit',resources:[statePath]});
+          if(routing && write){
+            if(input.operation==='init') await routing.controller(call);
+            else {
+              const result=await routing.delivery(input,call);
+              return {content:JSON.stringify(result)};
+            }
+          }
           let result;
           switch (input.operation) {
             case 'read': result=await inspectDelivery(directory,topic); break;
@@ -85,6 +101,11 @@ export default Plugin.define({
         delete event.tools.subagent;
         delete event.tools.task;
         delete event.tools.agentic_delivery_state;
+        if(routing){
+          delete event.tools.agentic_model_resolve;
+          delete event.tools.agentic_routing_status;
+          delete event.tools.agentic_provider_status;
+        }
         if (event.agent === 'agentic-auditor' || event.agent === 'agentic-mapper') {
           delete event.tools.edit;
           delete event.tools.write;
@@ -95,7 +116,9 @@ export default Plugin.define({
         }
         return;
       }
+      if(routing) event.system.push({type:'text',text:'Routing enabled. Initialize delivery, reserve with agentic_model_resolve, pass decisionID to intent, then use native subagent. Native attach is automatic. Reconcile uncertain work before retrying.'});
       event.system.push({type:'text', text:controllerInstructions(openLedgers(ctx.location.directory))});
     });
+    return routing?.cleanup;
   },
 });

@@ -9,7 +9,7 @@ Inspired by and adapted from [vocdoni/skills](https://github.com/vocdoni/skills)
 
 ## Requirements
 
-- OpenCode 2.x (the source was checked with 2.4.4)
+- OpenCode 2.6.7 for agentic-dev (matching plugin SDK)
 - Node.js 22 or newer for repository checks
 - Explicit model targets configured for `agentic-dev`; this plugin does not pick or
   authorize a provider on your behalf
@@ -155,7 +155,7 @@ fresh checkout where those destination files do not exist. See
 ## Current status
 
 This is an alpha suitable for GitHub review and local evaluation, not a release that
-meets every phase of [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md). Unit tests,
+meets every phase of [IMPLEMENTATION_PLAN.md](.plans/IMPLEMENTATION_PLAN.md). Unit tests,
 content checks, syntax checks, and package dry-run pass offline. The installer has
 project and user scopes, JSONC-preserving edits, version checks, a versioned manifest,
 safe link handling, update, uninstall, and doctor commands. Its bootstrap script can
@@ -164,13 +164,9 @@ model inventory, a parent-bound structured delivery ledger, and native read-only
 permission rules for its auditor, mapper, and planner. Those permissions have unit
 coverage but have not yet been verified against a running OpenCode host.
 
-OpenCode 2.4.4 is installed in the authoring environment, but the sandbox blocks its
-normal state/log access and server startup; the real `opencode models` invocation also
-fails in this sandbox when spawning `ps`. The model-list parser and noninteractive
-behavior are covered with a mocked CLI. A real plugin load, child dispatch,
-model/variant verification, effective-permission audit, installation failure rollback,
-and the full project/user matrix therefore remain unverified. The context hook is a
-reminder only; it does not create or recover a delivery. Cross-provider fallback,
-worktree-scoped write permissions, cancellation, and automatic session recovery are
-not implemented. Do not publish a stable release until the integration and smoke gates
-in the plan pass.
+[Opt-in multiprovider routing](plugins/agentic-dev/README.md) supports new
+dispatches and reviewed continuations. The native integration fixture runs two
+synthetic providers on OpenCode 2.6.7. See the [validation matrix](docs/ROUTING_VALIDATION.md). Live subscription billing, production
+history compatibility and the full project/user installation matrix still need
+verification. Controller switching is opt-in and waits for the next user message. A stable release requires the
+remaining integration and smoke checks.

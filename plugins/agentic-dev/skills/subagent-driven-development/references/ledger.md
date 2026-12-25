@@ -7,6 +7,8 @@
 - Recovery after compaction or restart
 - After delivery
 
+The parent owns state.json. Keep the decisionID, policy revision, native call and child IDs, and observed model in structured state. Each continuation adds a segment. Preserve ambiguous attempts across restart and rollback. Never hand-edit state.json.
+
 ## Workspace layout
 
 `scripts/init-workspace.sh <spec-or-plan-file>` creates this inside the repo that holds the

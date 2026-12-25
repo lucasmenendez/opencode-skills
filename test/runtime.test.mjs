@@ -18,12 +18,23 @@ test('model configuration accepts individual subagent overrides over role defaul
  const unavailable=availableTargets(config,[{providerID:'base',id:'model'}]);
  assert.equal(targetForAgent(config,unavailable,'agentic-mapper','standard'),undefined);
 });
+test('a configured subagent model works even when its role default is empty',()=>{
+ const config=parseOptions({models:{'agentic-auditor':['p/reviewer']}});
+ const targets=availableTargets(config,{data:[{providerID:'p',id:'reviewer'}]});
+ assert.deepEqual(targetForAgent(config,targets,'agentic-auditor','auditor'),parseRef('p/reviewer'));
+});
 test('only approved, available, tool-capable targets in preference order',()=>{
  const config=parseOptions({models:{auditor:['a/off','a/no-tools','p/m#high','p/m','p/n'],fast:['p/n']}});
  const models=[{providerID:'a',id:'off',enabled:false},{providerID:'a',id:'no-tools',capabilities:{tools:false}},{providerID:'p',id:'m',variants:{high:{}}},{providerID:'p',id:'n'},{providerID:'unknown',id:'expensive'}];
  const targets=availableTargets(config,models);
  assert.deepEqual(targets.auditor,[parseRef('p/m#high'),parseRef('p/m'),parseRef('p/n')]);
  assert.deepEqual(targets.fast,[parseRef('p/n')]);assert.deepEqual(targets.strong,[]);
+});
+test('model inventory accepts the OpenCode list response envelope',()=>{
+ const config=parseOptions({models:{standard:['p/m']}});
+ const available=[{providerID:'p',id:'m'}];
+ assert.deepEqual(availableTargets(config,{data:available}),availableTargets(config,available));
+ assert.throws(()=>availableTargets(config,{models:available}),/data array/);
 });
 test('reject unknown variants rather than silently downgrade',()=>assert.deepEqual(availableTargets(parseOptions({models:{fast:['p/m#high']}}),[{providerID:'p',id:'m'}]).fast,[]));
 test('auditor, mapper and planner receive read-only native permissions; workers cannot delegate',()=>{

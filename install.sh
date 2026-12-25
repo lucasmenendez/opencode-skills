@@ -87,7 +87,9 @@ if [ "$configure_agents" -eq 1 ] && [ "$explicit_models" -eq 0 ]; then
     echo "'$opencode_bin models' returned no model IDs in provider/model format." >&2
     exit 1
   fi
-  if [ ! -r /dev/tty ] || [ ! -w /dev/tty ]; then
+  # CI may grant access to the device node without a controlling terminal.
+  # Probe in a subshell so a failed redirection cannot exit the installer.
+  if ! ( : <> /dev/tty ) 2>/dev/null; then
     echo "Available models from '$opencode_bin models':" >&2
     awk '{ printf "  %3d) %s\n", NR, $0 }' "$models_file" >&2
     echo 'No interactive terminal. Rerun with --model agentic-auditor=provider/model (and one option for each subagent).' >&2
